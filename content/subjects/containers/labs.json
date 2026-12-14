@@ -1,0 +1,29 @@
+[
+  {
+    "id":"namespace-identity",
+    "concept_id":"namespaces",
+    "title":"Inspect namespace identity",
+    "objective":"Compare namespace identifiers exposed through procfs and identify the namespace API being observed.",
+    "image":"busybox:1.37",
+    "command":["sh","-c","printf 'PID namespace: '; readlink /proc/self/ns/pid; printf 'Network namespace: '; readlink /proc/self/ns/net"],
+    "expected_stdout":"PID namespace:"
+  },
+  {
+    "id":"pid-view",
+    "concept_id":"containers",
+    "title":"Inspect the container PID view",
+    "objective":"Observe which process appears as PID 1 and distinguish namespace-local identity from host identity.",
+    "image":"busybox:1.37",
+    "command":["sh","-c","printf 'Container process view:\\n'; ps; printf '\\nPID namespace: '; readlink /proc/self/ns/pid"],
+    "expected_stdout":"Container process view:"
+  },
+  {
+    "id":"memory-limit",
+    "concept_id":"cgroups",
+    "title":"Read the applied memory limit",
+    "objective":"Inspect the cgroup memory limit applied to a disposable container rather than assuming isolation implies resource control.",
+    "image":"busybox:1.37",
+    "command":["sh","-c","printf 'Memory limit: '; cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes"],
+    "expected_stdout":"134217728"
+  }
+]

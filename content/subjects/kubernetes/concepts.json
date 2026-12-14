@@ -1,0 +1,8 @@
+[
+  {"id":"k8s-api","title":"Kubernetes API and desired state","prerequisites":[],"keywords":["kubernetes api","declarative api"]},
+  {"id":"k8s-controllers","title":"Controllers and reconciliation","prerequisites":["k8s-api"],"keywords":["controller","reconciliation","control loop"]},
+  {"id":"k8s-scheduling","title":"Kubernetes scheduling","prerequisites":["k8s-api"],"keywords":["scheduler","scheduling","pod placement","which node"]},
+  {"id":"k8s-bin-packing","title":"Scheduling optimization and bin packing","prerequisites":["k8s-scheduling"],"keywords":["bin packing","optimization problem","resource scheduling"]},
+  {"id":"k8s-kubelet","title":"Kubelet and node execution","prerequisites":["k8s-controllers"],"keywords":["kubelet"]},
+  {"id":"k8s-namespaces","title":"Kubernetes namespaces","prerequisites":["k8s-api"],"keywords":["kubernetes namespace"]}
+]

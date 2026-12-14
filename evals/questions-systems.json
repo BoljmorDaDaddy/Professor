@@ -1,0 +1,16 @@
+[
+  {
+    "id":"kubernetes-scheduling",
+    "question":"How does Kubernetes decide which node receives a pod?",
+    "concept":"k8s-scheduling",
+    "required_source_ids":["k8s-scheduler-docs"],
+    "reference_points":["Filtering finds feasible nodes","Scoring ranks feasible nodes","Binding records placement through the API server"]
+  },
+  {
+    "id":"etcd-consistency",
+    "question":"How does etcd maintain distributed consistency?",
+    "concept":"raft-consensus",
+    "required_source_ids":["raft-paper","etcd-why"],
+    "reference_points":["Majority elects a leader for a term","Leader-created entries commit after majority replication","Log matching preserves identical prefixes"]
+  }
+]

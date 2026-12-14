@@ -1,0 +1,20 @@
+[
+  {
+    "id":"k8s-scheduling-lab",
+    "runtime":"kind",
+    "concept_id":"k8s-scheduling",
+    "title":"Observe pod placement",
+    "objective":"Create a disposable control-plane/worker cluster, submit one constrained pod and read its actual assigned node.",
+    "workload":"pod",
+    "expected_stdout":"worker"
+  },
+  {
+    "id":"k8s-reconcile-lab",
+    "runtime":"kind",
+    "concept_id":"k8s-controllers",
+    "title":"Observe deployment reconciliation",
+    "objective":"Create a two-replica deployment and verify the actual ready replica count reported by Kubernetes.",
+    "workload":"deployment",
+    "expected_stdout":"2"
+  }
+]

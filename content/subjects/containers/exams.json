@@ -1,0 +1,50 @@
+[
+  {
+    "id":"namespaces-model-1",
+    "concept_id":"namespaces",
+    "prompt":"A process in a new PID namespace can see its own PID 1. Explain why this does not mean it is PID 1 on the host.",
+    "hint":"Distinguish the resource view inside the namespace from the host's global PID view.",
+    "reference_answer":"PID namespaces virtualize the PID view. The process has PID 1 in that namespace while the host kernel associates it with another PID outside. Namespace membership changes what process IDs observers in different namespaces see.",
+    "misconception_code":"namespace-is-separate-kernel"
+  },
+  {
+    "id":"namespaces-model-2",
+    "concept_id":"namespaces",
+    "prompt":"Why does creating a network namespace not require creating a second operating-system kernel?",
+    "hint":"Focus on virtualizing a global resource view rather than duplicating the operating system.",
+    "reference_answer":"The same host kernel provides a separate logical network stack and resource view to members of the network namespace. Isolation comes from namespace membership, not booting another kernel.",
+    "misconception_code":"namespace-is-separate-kernel"
+  },
+  {
+    "id":"containers-model-1",
+    "concept_id":"containers",
+    "prompt":"Why is 'a container is a lightweight virtual machine' an incomplete model?",
+    "hint":"Compare the kernel boundary and the kind of entity that is isolated.",
+    "reference_answer":"A container is an ordinary process with isolated views and configured resource limits. Containers share the host kernel, whereas a VM boots a guest kernel under a hypervisor and usually provides a stronger isolation boundary.",
+    "misconception_code":"container-is-vm"
+  },
+  {
+    "id":"containers-model-2",
+    "concept_id":"containers",
+    "prompt":"Two containers start from one immutable image and write different files. Explain where those writes go and why the image does not change.",
+    "hint":"Think about the writable layer associated with each running container.",
+    "reference_answer":"Each container receives its own writable layer above the shared read-only image layers. Writes enter the container-specific layer, leaving the immutable image unchanged.",
+    "misconception_code":"container-writes-image"
+  },
+  {
+    "id":"cgroups-model-1",
+    "concept_id":"cgroups",
+    "prompt":"A container has its own PID namespace but can still consume all host CPU. Why, and what mechanism addresses this?",
+    "hint":"Isolation of visibility and control of resource quantity are different concerns.",
+    "reference_answer":"PID namespaces isolate process visibility, not resource consumption. Control groups account for and limit resources such as CPU and memory, so a cgroup limit is needed.",
+    "misconception_code":"namespaces-limit-resources"
+  },
+  {
+    "id":"cgroups-model-2",
+    "concept_id":"cgroups",
+    "prompt":"Why would a memory limit remain useful even if every process in a container is honest and bug-free?",
+    "hint":"Consider finite host resources and contention between workloads.",
+    "reference_answer":"A limit provides predictable resource boundaries and prevents one workload from exhausting memory needed by others or the host, even without malicious behavior.",
+    "misconception_code":"limits-only-for-hostile-code"
+  }
+]

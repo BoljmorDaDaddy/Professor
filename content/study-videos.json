@@ -1,0 +1,98 @@
+[
+  {
+    "concepts": [
+      "dns-resolution"
+    ],
+    "title": "How DNS Works",
+    "publisher": "Computerphile · Dr Mike Pound",
+    "url": "https://www.youtube.com/watch?v=uOfonONtIuk",
+    "tags": [
+      "dns",
+      "domain name"
+    ],
+    "basis": "Video description",
+    "notes": [
+      "DNS connects a human-readable domain name to the IP address a computer uses."
+    ],
+    "evidence_url": "https://www.youtube.com/watch?v=uOfonONtIuk"
+  },
+  {
+    "concepts": [
+      "raft-consensus",
+      "distributed-quorums",
+      "raft-log-replication",
+      "distributed-replication"
+    ],
+    "title": "In Search of an Understandable Consensus Algorithm",
+    "publisher": "USENIX · Diego Ongaro",
+    "url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
+    "tags": [
+      "raft",
+      "consensus",
+      "quorum"
+    ],
+    "basis": "Publisher abstract",
+    "notes": [
+      "Raft separates leader election, log replication and safety so each part can be understood independently."
+    ],
+    "evidence_url": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro"
+  },
+  {
+    "concepts": [
+      "k8s-scheduling",
+      "k8s-bin-packing"
+    ],
+    "title": "How Scheduling in Kubernetes Works",
+    "publisher": "CNCF · YouTube",
+    "url": "https://www.youtube.com/watch?v=0FvQR-0tK54",
+    "tags": [
+      "scheduling",
+      "scheduler",
+      "kube-scheduler",
+      "kubernetes scheduling"
+    ],
+    "basis": "Video description",
+    "notes": [
+      "The talk focuses on kube-scheduler internals. Follow which component decides where a new Pod will run."
+    ],
+    "evidence_url": "https://www.youtube.com/watch?v=0FvQR-0tK54"
+  },
+  {
+    "concepts": [
+      "linux-processes"
+    ],
+    "title": "Timesharing",
+    "publisher": "MIT OpenCourseWare · Chris Terman",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/timesharing-10-25-/",
+    "tags": [
+      "timesharing",
+      "time sharing",
+      "cpu virtualization"
+    ],
+    "basis": "Lecture transcript",
+    "notes": [
+      "The operating system switches between processes so each can make progress on a shared processor."
+    ],
+    "evidence_url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/resources/timesharing-10-25-/"
+  },
+  {
+    "concepts": [
+      "namespaces",
+      "containers"
+    ],
+    "title": "What is a container?",
+    "publisher": "Docker Learn · Video guide",
+    "url": "https://docs.docker.com/learn/content/what-is-a-container/",
+    "tags": [
+      "docker",
+      "container",
+      "containers",
+      "namespace"
+    ],
+    "basis": "Publisher guide",
+    "notes": [
+      "A container runs an isolated process. Multiple containers on one host can share its kernel."
+    ],
+    "evidence_url": "https://docs.docker.com/learn/content/what-is-a-container/"
+  }
+]

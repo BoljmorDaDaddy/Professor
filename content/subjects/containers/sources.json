@@ -1,0 +1,37 @@
+[
+  {
+    "id":"linux-namespaces-7",
+    "type":"manual",
+    "title":"namespaces(7) — Linux manual page",
+    "publisher":"Linux man-pages project",
+    "url":"https://man7.org/linux/man-pages/man7/namespaces.7.html",
+    "locator":"DESCRIPTION: Namespace types and The namespaces API",
+    "excerpt":"A namespace wraps a global system resource in an abstraction that makes it appear to the processes within the namespace that they have their own isolated instance of the global resource. The clone(2) system call creates a new process; CLONE_NEW* flags create new namespaces for the child process.",
+    "retrieved_at":"2026-12-09",
+    "concepts":["namespaces","containers"]
+  },
+  {
+    "id":"docker-what-is-a-container",
+    "type":"web",
+    "title":"What is a container?",
+    "publisher":"Docker Documentation",
+    "url":"https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+    "locator":"Overview and Containers versus virtual machines",
+    "excerpt":"A container is an ordinary process on your computer that runs in isolation. Every container on a machine shares that machine's kernel; a virtual machine instead boots its own complete operating system, including its own kernel.",
+    "retrieved_at":"2026-12-09",
+    "concepts":["containers","namespaces"]
+  },
+  {
+    "id":"ostep-limited-direct-execution",
+    "type":"book",
+    "title":"Operating Systems: Three Easy Pieces — Limited Direct Execution",
+    "publisher":"University of Wisconsin–Madison · free online edition",
+    "authors":["Remzi H. Arpaci-Dusseau","Andrea C. Arpaci-Dusseau"],
+    "edition":"Online chapter",
+    "url":"https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+    "locator":"Chapter 6, Mechanism: Limited Direct Execution, page 1",
+    "excerpt":"By time sharing the CPU in this manner, virtualization is achieved. The OS must virtualize the CPU in an efficient manner while retaining control over the system.",
+    "retrieved_at":"2026-12-10",
+    "concepts":["linux-processes"]
+  }
+]

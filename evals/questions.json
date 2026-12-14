@@ -1,0 +1,16 @@
+[
+  {
+    "id":"containers-purpose",
+    "question":"Why do containers exist?",
+    "concept":"containers",
+    "required_source_ids":["docker-what-is-a-container"],
+    "reference_points":["Packages application dependencies for repeatable execution","Uses isolated processes sharing the host kernel","Explains the problem rather than only listing commands"]
+  },
+  {
+    "id":"namespace-mechanism",
+    "question":"How does namespace isolation work inside the Linux kernel?",
+    "concept":"namespaces",
+    "required_source_ids":["linux-namespaces-7"],
+    "reference_points":["Namespaces virtualize views of global resources","CLONE_NEW flags create namespaces during clone","Does not claim containers have separate kernels"]
+  }
+]

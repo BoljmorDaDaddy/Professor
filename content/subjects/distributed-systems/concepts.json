@@ -1,0 +1,7 @@
+[
+  {"id":"distributed-replication","title":"Replication and fault tolerance","prerequisites":[],"keywords":["replication","replicated state machine"]},
+  {"id":"distributed-quorums","title":"Quorums and majorities","prerequisites":["distributed-replication"],"keywords":["quorum","majority","split brain"]},
+  {"id":"raft-consensus","title":"Raft and etcd consistency","prerequisites":["distributed-quorums"],"keywords":["raft","etcd","distributed consensus"]},
+  {"id":"raft-log-replication","title":"Raft log replication and commit","prerequisites":["raft-consensus"],"keywords":["log replication","commit index","log matching"]},
+  {"id":"consistency-models","title":"Consistency models","prerequisites":["distributed-replication"],"keywords":["linearizability","consistency model","eventual consistency"]}
+]

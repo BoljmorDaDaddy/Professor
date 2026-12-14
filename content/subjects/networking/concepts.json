@@ -1,0 +1,7 @@
+[
+  {"id":"packets","title":"Packets and datagrams","prerequisites":[],"keywords":["packet","datagram"]},
+  {"id":"ip-best-effort","title":"IP addressing and best-effort delivery","prerequisites":["packets"],"keywords":["ip address","best effort","internet protocol","routing"]},
+  {"id":"tcp-reliability","title":"TCP reliability over unreliable datagrams","prerequisites":["ip-best-effort"],"keywords":["tcp","reliable protocol","congestion control"]},
+  {"id":"dns-resolution","title":"DNS and resolver behavior","prerequisites":["packets"],"keywords":["dns","domain name","resolver"]},
+  {"id":"nat-translation","title":"NAT and NAPT","prerequisites":["ip-best-effort"],"keywords":["nat","napt","network address translation"]}
+]
