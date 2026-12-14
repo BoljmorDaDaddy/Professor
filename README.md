@@ -2,6 +2,29 @@
 
 Local-first adaptive engineering education with observable multi-agent tutoring, verified sources, Mermaid diagrams, independent assessment and approval-gated Docker labs.
 
+## Install on Windows 10 or 11 (x64)
+
+1. Sign in to GitHub with access to this repository. [Download ProfessorAI-Setup-x64.exe](https://github.com/BoljmorDaDaddy/Professor/releases/latest/download/ProfessorAI-Setup-x64.exe) or open the [latest release](https://github.com/BoljmorDaDaddy/Professor/releases/latest).
+2. Run setup and leave **Create a desktop shortcut** checked. Python and the compiled interface are bundled. Setup downloads Microsoft WebView2 if missing. This build is unsigned, so Windows may show an unknown publisher warning. You can compare `Get-FileHash .\ProfessorAI-Setup-x64.exe` with the release SHA-256.
+3. Double-click **ProfessorAI Desktop** or open **ProfessorAI** from Start. The local server starts and stops with the window.
+4. For live tutoring, choose **Add NVIDIA key**. Windows encrypts the saved key for your account. Existing `PROVIDER_API_KEY` or `NVIDIA_API_KEY` environment variables take priority, followed by the saved key and then `%LOCALAPPDATA%\ProfessorAI\.env`. The built-in simulations work without a key.
+
+The app starts with a separate profile in `%LOCALAPPDATA%\ProfessorAI`. It does not import the source checkout's lessons or credentials. Close the app and run the next installer to update. Uninstalling through Windows Settings keeps your profile, including any saved key. Choose **NVIDIA key** → **Remove saved key** before uninstalling to forget it.
+
+No development tools are required for studying. Real container labs require Docker Desktop. Real cluster labs also need the Kubernetes tools listed below.
+
+### Build the installer from source
+
+On Windows x64 with PowerShell 7.4+, uv, Python 3.12 via uv, and Node.js, run these commands at the repository root.
+
+```powershell
+uv sync --locked --python 3.12
+npm.cmd --prefix frontend ci
+./scripts/windows/build.ps1
+```
+
+The script downloads and verifies the build tools, tests the embedded runtime in a temporary profile and writes the installer and SHA-256 file to `var/windows/`.
+
 ## Implemented
 
 - Dean → Researcher → Professor → Visual Tutor workflow using LangGraph and NVIDIA.
@@ -14,7 +37,7 @@ Local-first adaptive engineering education with observable multi-agent tutoring,
 - Exact-plan SHA-256 approval, expiry, constrained Docker execution and real verifier results.
 - Paired baseline/multi-agent evaluation artifacts with raw outputs and operational metrics.
 
-## Setup
+## Development setup
 
 Requirements: Windows PowerShell, `uv`, Node.js and an NVIDIA API key. Docker Desktop is needed only for real lab execution.
 
@@ -28,7 +51,7 @@ cd ..
 
 Set `NVIDIA_API_KEY` globally or copy `.env.example` to `.env` in the project root and enter your key there. The app first checks the environment for `PROVIDER_API_KEY`, then `NVIDIA_API_KEY`. If both are blank or missing it checks the same names in `.env`. The app reads only the key from this file automatically. Git ignores `.env`. The default model is `minimaxai/minimax-m3.1-flash`; `PROVIDER_MODEL` and the other provider settings are configurable.
 
-## Study on desktop
+## Study on desktop from source
 
 Run `powershell.exe -NoProfile -File .\scripts\desktop.ps1` after building the frontend. On a configured desktop you can double-click **ProfessorAI.lnk**. The first desktop launch of this update opens **Pod lab**. Pick a saved lesson in the sidebar to resume it on subsequent launches. After editing the frontend, run `npm.cmd --prefix frontend run build`, close the window and reopen the app.
 

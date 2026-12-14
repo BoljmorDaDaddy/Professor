@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-ROOT = Path("content/subjects")
+ROOT = Path(__file__).resolve().parents[2] / "content" / "subjects"
 
 
 @lru_cache
@@ -11,11 +11,11 @@ def load_pack(subject_id: str) -> dict[str, Any]:
     if not subject_id.replace("-", "").isalnum():
         raise ValueError("Invalid subject ID")
     directory = ROOT / subject_id
-    metadata = json.loads((directory / "subject.json").read_text())
+    metadata = json.loads((directory / "subject.json").read_text(encoding="utf-8"))
     pack = dict(metadata)
     for name in ("concepts", "exams", "labs", "sources"):
         path = directory / f"{name}.json"
-        pack[name] = json.loads(path.read_text()) if path.exists() else []
+        pack[name] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     concept_ids = {concept["id"] for concept in pack["concepts"]}
     for name in ("exams", "labs", "sources"):
         for item in pack[name]:

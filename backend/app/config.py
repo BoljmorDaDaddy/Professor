@@ -5,7 +5,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+ENV_FILE = (Path.cwd() if os.getenv("PROFESSORAI_DESKTOP") else Path(__file__).resolve().parents[2]) / ".env"
 
 
 def _api_key(values: Mapping[str, str | None]) -> str | None:

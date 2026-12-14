@@ -27,6 +27,7 @@ const suggestions = [
 type SavedLesson = { id: string; title: string; question: string; subject_id?: string };
 
 const podTopic = {id: "k8s-scheduling", title: "Kubernetes scheduling"};
+const nativeApp = (window as Window & {chrome?: {webview?: {postMessage: (value:string)=>void}}}).chrome?.webview;
 
 export default function App() {
   const [openPods] = useState(() => {
@@ -322,6 +323,9 @@ export default function App() {
         <div className="crumb"><BookOpen size={16}/><span>{workspace === "lesson" ? displayCourse : "Workspace"}</span>
           <ChevronRight size={14}/><strong>{workspace === "lesson" ? lesson?.title || selectedTopic || "New lesson" : workspace}</strong>
         </div>
+        {nativeApp && <button className="desktop-key" onClick={()=>nativeApp.postMessage("nvidia-key")}>
+          {provider === "Provider key missing" ? "Add NVIDIA key" : "NVIDIA key"}
+        </button>}
         <button className="inspector-toggle" aria-label="Agents and skills" aria-expanded={inspecting}
           onClick={() => {setInspecting(!inspecting);setOutlineOpen(false);}}>
           <Users size={17}/><b className="mobile-agents">Agents</b> <span>{working ? latestCall.agent + " working…" : "Agents and skills"}</span><PanelRight size={16}/>

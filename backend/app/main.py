@@ -3,6 +3,7 @@ import json
 import logging
 import os
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
@@ -32,7 +33,16 @@ from backend.app.trace import TraceStore
 from backend.app.tutor import build_tutor_graph
 
 logger = logging.getLogger(__name__)
-app = FastAPI(title="ProfessorAI", version="0.1.0")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    # Initialize SQLite before parallel first-page requests can race to enable WAL.
+    trace_store()
+    yield
+
+
+app = FastAPI(title="ProfessorAI", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],

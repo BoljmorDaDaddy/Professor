@@ -30,6 +30,8 @@
 .crumb strong::first-letter { text-transform:uppercase; }
 .studio .inspector-toggle,.studio .outline-toggle { align-items:center; gap:9px; padding:8px 12px; font-size:13px; font-weight:550; border:1px solid var(--line); color:#d4cfed; background:#1c1e29; border-radius:9px; margin:0 0 0 auto; }
 .studio .inspector-toggle { display:flex; }
+.studio .desktop-key { margin-left:auto; background:#29263b; color:#d5caff; border:1px solid #46405f; font:500 13px system-ui; white-space:nowrap; border-radius:9px; padding:8px 13px; }
+.studio .desktop-key + .inspector-toggle { margin-left:12px; }
 .mobile-agents { display:none; }
 .studio .inspector-toggle[aria-expanded=true] { color:#c6b5ff; background:#272139; border-color:#403557; }
 .studio .workspace,.studio .workspace.folded:not(:has(.contents)) {

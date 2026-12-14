@@ -1,14 +1,12 @@
 import json
-from pathlib import Path
 from typing import Any
 
 import networkx as nx
 
 from backend.app.packs import concepts_for, exams_for, subject_ids
 
-CONTENT = Path("content/subjects/containers")
-CONCEPTS = json.loads((CONTENT / "concepts.json").read_text())
-EXAMS = json.loads((CONTENT / "exams.json").read_text())
+CONCEPTS = concepts_for("containers")
+EXAMS = exams_for("containers")
 
 
 def concept_graph(subject_id: str = "containers") -> nx.DiGraph:

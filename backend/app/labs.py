@@ -16,7 +16,7 @@ from backend.app.packs import labs_for
 from backend.app.provider import call_identity, chat_model, structured
 from backend.app.store import Store
 
-LABS = json.loads(Path("content/subjects/containers/labs.json").read_text())
+LABS = labs_for("containers")
 OUTPUT_LIMIT = 64 * 1024
 
 
